@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TMC Travel Time Visualizer</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">TRAFFIC ANALYTICS</p>
+        <h1>TMC Travel Time Visualizer</h1>
+      </div>
+      <button id="resetButton" class="button button-secondary" type="button" hidden>Upload new data</button>
+    </header>
+
+    <section id="uploadPanel" class="panel upload-panel">
+      <div class="upload-copy">
+        <div class="upload-icon" aria-hidden="true">CSV</div>
+        <div>
+          <h2>Upload TMC data</h2>
+          <p>An INRIX export and its TMC identification file.</p>
+        </div>
+      </div>
+      <label class="upload-drop" id="dropZone" for="fileInput">
+        <input id="fileInput" type="file" multiple accept=".csv,.tsv,.txt,.json,text/csv,application/json">
+        <span class="button button-primary">Choose files</span>
+        <span id="fileName">or drop files here</span>
+      </label>
+      <ul class="file-slots">
+        <li id="slotData"><i></i><div><strong>Data file</strong><span>Not selected</span></div></li>
+        <li id="slotMeta"><i></i><div><strong>TMC_Identification.csv</strong><span>Not selected</span></div></li>
+      </ul>
+      <p class="upload-hint">Both files come in the INRIX download. The identification file is what groups TMCs into corridors by road and direction. Files are read in your browser and are not uploaded anywhere.</p>
+      <div id="progress" class="progress" hidden>
+        <div class="progress-track"><i id="progressBar"></i></div>
+        <p id="progressText"></p>
+      </div>
+      <p id="uploadError" class="error" role="alert"></p>
+    </section>
+
+    <section id="workspace" hidden>
+      <nav id="tabs" class="tabs" role="tablist">
+        <button type="button" role="tab" data-mode="corridor" class="active">Corridors</button>
+        <button type="button" role="tab" data-mode="segment">Segments</button>
+      </nav>
+
+      <section class="panel controls-panel">
+        <div class="control control-wide" id="roadControl">
+          <label for="roadSelect">Corridor</label>
+          <select id="roadSelect"></select>
+        </div>
+        <div class="control control-wide" id="segmentControl">
+          <label for="segmentSelect">Segment</label>
+          <select id="segmentSelect"></select>
+        </div>
+        <div class="control">
+          <label for="metricSelect">Measure</label>
+          <select id="metricSelect">
+            <option value="tt">Travel time</option>
+            <option value="speed">Speed</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="dayTypeSelect">Day selection</label>
+          <select id="dayTypeSelect">
+            <option value="all">All days</option>
+            <option value="weekday">Weekdays</option>
+            <option value="weekend">Weekends</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="startDate">Start date</label>
+          <input id="startDate" type="date">
+        </div>
+        <div class="control">
+          <label for="endDate">End date</label>
+          <input id="endDate" type="date">
+        </div>
+        <div class="control">
+          <label for="stepSelect">Interval</label>
+          <select id="stepSelect"></select>
+        </div>
+        <div class="control">
+          <label for="overlayDate">Overlay date</label>
+          <select id="overlayDate"></select>
+        </div>
+      </section>
+
+      <section class="panel summary-panel">
+        <div><span id="recordCount">0</span><small>records</small></div>
+        <div><span id="dayCount">0</span><small>dates shown</small></div>
+        <div><span id="tmcCount">0</span><small>TMC locations</small></div>
+        <div class="legend">
+          <span><i class="legend-line average"></i> Average</span>
+          <span><i class="legend-box band"></i> 10th–90th percentile</span>
+          <span><i class="legend-line selected"></i> Selected day</span>
+        </div>
+        <p id="filterDescription"></p>
+      </section>
+
+      <section id="panes" class="panes"></section>
+
+      <section class="panel cluster-panel">
+        <div class="cluster-heading">
+          <div>
+            <p class="eyebrow">K-MEANS</p>
+            <h2>Daily travel pattern clusters</h2>
+          </div>
+          <div class="cluster-controls">
+            <label for="clusterCount">Clusters</label>
+            <select id="clusterCount">
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+        </div>
+        <div id="clusterGrid" class="panes cluster-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
