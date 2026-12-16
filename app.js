@@ -25,7 +25,7 @@ const els = {
   stepSelect: $("#stepSelect"), overlayDate: $("#overlayDate"),
   recordCount: $("#recordCount"), dayCount: $("#dayCount"), tmcCount: $("#tmcCount"),
   filterDescription: $("#filterDescription"), panes: $("#panes"),
-  clusterCount: $("#clusterCount"), clusterGrid: $("#clusterGrid")
+  sampleButton: $("#sampleButton"), clusterCount: $("#clusterCount"), clusterGrid: $("#clusterGrid")
 };
 
 /* ---------- upload ---------- */
@@ -72,6 +72,44 @@ async function addFiles(files) {
   if (!pending.data.length) { els.fileName.textContent = "now add the data file"; return; }
   if (waitingForMeta) { els.fileName.textContent = "now add TMC_Identification.csv"; return; }
   await loadPending();
+}
+
+// Synthetic data for a fictional road, so the tool can be tried without an INRIX export.
+const SAMPLE_OVERLAY = "2026-10-08"; // a day with a made-up northbound incident
+
+els.sampleButton.addEventListener("click", loadSample);
+
+async function loadSample() {
+  if (state.loading) return;
+  els.uploadError.textContent = "";
+  els.sampleButton.disabled = true;
+  try {
+    const [data, meta] = await Promise.all([
+      fetchSample("sample/Sample-Pkwy.csv.gz", "Sample-Pkwy.csv"),
+      fetchSample("sample/TMC_Identification.csv", "TMC_Identification.csv")
+    ]);
+    state.pending = { data: [{ file: data, json: false, needsMeta: true }], meta };
+    showSlots(false);
+    await loadPending();
+    if (!els.workspace.hidden) {
+      els.overlayDate.value = SAMPLE_OVERLAY;
+      els.overlayDate.dispatchEvent(new Event("change"));
+    }
+  } catch (error) {
+    els.uploadError.textContent = "Could not load the sample data. Check your connection and try again.";
+  } finally {
+    els.sampleButton.disabled = false;
+  }
+}
+
+async function fetchSample(url, name) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  let blob = await response.blob();
+  // Some servers unzip .gz files in transit, so check the gzip signature rather than the name.
+  const [a, b] = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+  if (a === 0x1f && b === 0x8b) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).blob();
+  return new File([blob], name, { type: "text/csv" });
 }
 
 function showSlots(metaNeeded) {

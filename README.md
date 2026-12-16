@@ -8,7 +8,9 @@ Static browser app for exploring TMC travel-time data (INRIX exports or any simi
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000`. To host it, copy `index.html`, `styles.css`, `core.js` and `app.js` to any static web host.
+Open `http://localhost:8000`. To host it, copy `index.html`, `styles.css`, `core.js`, `app.js` and the `sample/` folder to any static web host.
+
+`sample/` holds synthetic data for a fictional road, used by the **Load sample data** button. It contains no INRIX data.
 
 ## Loading data
 

@@ -3,10 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TMC Travel Time Visualizer</title>
+  <title>INRIX Travel Time Visualizer for RITIS TMC Data | AKME</title>
+  <meta name="description" content="Free browser tool that turns an INRIX TMC download from RITIS into corridor travel time charts, percentile bands, and K-means day clusters. No upload needed.">
+  <link rel="canonical" href="https://ak-me.com/inrix-visualizer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="INRIX Travel Time Visualizer for RITIS TMC Data | AKME">
+  <meta property="og:description" content="Free browser tool that turns an INRIX TMC download from RITIS into corridor travel time charts, percentile bands, and K-means day clusters. No upload needed.">
+  <meta property="og:url" content="https://ak-me.com/inrix-visualizer/">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"TMC Travel Time Visualizer","url":"https://ak-me.com/inrix-visualizer/","description":"Free browser tool that turns an INRIX TMC download from RITIS into corridor travel time charts, percentile bands, and K-means day clusters. No upload needed.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"AK Modeling & Engineering","url":"https://ak-me.com/"}}
+  </script>
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <main class="app-shell">
@@ -36,6 +45,10 @@
         <li id="slotMeta"><i></i><div><strong>TMC_Identification.csv</strong><span>Not selected</span></div></li>
       </ul>
       <p class="upload-hint">Both files come in the INRIX download. The identification file is what groups TMCs into corridors by road and direction. Files are read in your browser and are not uploaded anywhere.</p>
+      <div class="sample-row">
+        <button id="sampleButton" class="button button-secondary" type="button">Load sample data</button>
+        <span>No INRIX export? Try three months of made-up data for a fictional road.</span>
+      </div>
       <div id="progress" class="progress" hidden>
         <div class="progress-track"><i id="progressBar"></i></div>
         <p id="progressText"></p>
@@ -128,6 +141,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="core.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
